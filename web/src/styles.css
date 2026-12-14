@@ -1599,7 +1599,12 @@ button.twisty:hover {
      Height comes from visualViewport, so an open keyboard shrinks the app
      instead of covering its bottom row. */
     position: fixed;
-    top: 0;
+    /* When the keyboard opens, iOS pans the visual viewport down inside the
+     layout viewport to reveal the focused field. Following that offset keeps
+     the shell on the visible area instead of half scrolled off the top.
+     (top, not a transform: a transform would become the containing block for
+     the fixed tab bar and sheets inside.) */
+    top: var(--app-vt, 0px);
     left: 0;
     right: 0;
     height: var(--app-vh, 100dvh);
@@ -2179,6 +2184,14 @@ button.twisty:hover {
     .dialog input[type="text"] {
         font-size: 16px; /* anything smaller makes iOS zoom the page on focus */
         padding: 10px;
+    }
+
+    /* The reply box in the river and under articles: same reason. At 13px iOS
+     zooms in on focus, which shrinks the visual viewport and with it the
+     whole app shell sized from it. */
+    .comment-form input {
+        font-size: 16px;
+        padding: 8px 10px;
     }
 
     /* An article needs the full width on a narrow screen. */
