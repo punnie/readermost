@@ -1944,6 +1944,20 @@ button.twisty:hover {
     cursor: pointer;
 }
 
+/* While the keyboard is up there is barely any screen left; the bottom bars
+   would take a good part of it and sit right on top of the reply box. */
+@media (max-width: 859px) {
+    .typing .reading-bar,
+    .typing .tabbar,
+    .typing .toast {
+        display: none;
+    }
+
+    .typing .mobile-scroller {
+        padding-bottom: 16px;
+    }
+}
+
 /* ---------- tab bar ---------- */
 
 .tabbar {
